@@ -1,0 +1,61 @@
+[System]
+Name='StudentStress_T1'
+Type='mamdani'
+Version=2.0
+NumInputs=5
+NumOutputs=1
+NumRules=0
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='SleepHours'
+Range=[4 9]
+NumMFs=3
+MF1='Low':'trapmf',[4 4 5.3 6.5]
+MF2='Medium':'trimf',[5.3 6.5 7.8]
+MF3='High':'trapmf',[6.5 7.8 9 9]
+
+[Input2]
+Name='ScreenTime'
+Range=[2 12]
+NumMFs=3
+MF1='Low':'trapmf',[2 2 4.5 7.3]
+MF2='Medium':'trimf',[4.5 7.3 9.5]
+MF3='High':'trapmf',[7.3 9.5 12 12]
+
+[Input3]
+Name='PhysicalActivity'
+Range=[0 1]
+NumMFs=2
+MF1='Inactive':'trapmf',[0 0 0.25 0.75]
+MF2='Active':'trapmf',[0.25 0.75 1 1]
+
+[Input4]
+Name='StudyHours'
+Range=[2 8]
+NumMFs=3
+MF1='Low':'trapmf',[2 2 3.5 5]
+MF2='Medium':'trimf',[3.5 5 6.6]
+MF3='High':'trapmf',[5 6.6 8 8]
+
+[Input5]
+Name='AcademicPressure'
+Range=[1 5]
+NumMFs=3
+MF1='Low':'trapmf',[1 1 2 3]
+MF2='Medium':'trimf',[2 3 4]
+MF3='High':'trapmf',[3 4 5 5]
+
+[Output1]
+Name='StressLevel'
+Range=[0 100]
+NumMFs=3
+MF1='Low':'trapmf',[0 0 25 50]
+MF2='Medium':'trimf',[25 50 75]
+MF3='High':'trapmf',[50 75 100 100]
+
+[Rules]
