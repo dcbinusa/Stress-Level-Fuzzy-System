@@ -37,24 +37,24 @@ end
 
 ruleMatrix = [
     % --- BLOQUE 1: REGLAS DOMINANTES / CRÍTICAS (Longitud corta) ---
-    0 0 0 0 3   3  1.00  1;  % R1: If Pressure is High -> Stress is High
-    1 0 0 0 0   3  0.95  1;  % R2: If Sleep is Low -> Stress is High
-    3 0 0 0 1   1  0.90  1;  % R3: If Sleep is High AND Pressure is Low -> Stress is Low
-    3 0 2 0 0   1  0.85  1;  % R4: If Sleep is High AND PhysAct is Active -> Stress is Low
+    0 0 0 0 3   3  0.95  1;  % R1: If Pressure is High -> Stress is High
+    1 0 0 0 0   3  1.00  1;  % R2: If Sleep is Low -> Stress is High
+    3 0 0 0 1   1  1.00  1;  % R3: If Sleep is High AND Pressure is Low -> Stress is Low
+    3 0 2 0 0   1  1.00  1;  % R4: If Sleep is High AND PhysAct is Active -> Stress is Low
 
     % --- BLOQUE 2: INTERACCIÓN ESTUDIO vs PRESIÓN ACADÉMICA ---
     0 0 0 3 3   3  1.00  1;  % R5: If Study is High AND Pressure is High -> Stress is High (Burnout)
     0 0 0 1 1   1  0.80  1;  % R6: If Study is Low AND Pressure is Low -> Stress is Low (Relajado)
     0 0 0 3 1   2  0.85  1;  % R7: If Study is High AND Pressure is Low -> Stress is Medium (Productivo)
-    0 0 0 1 3   3  0.95  1;  % R8: If Study is Low AND Pressure is High -> Stress is High (Procrastinación)
+    0 0 0 1 3   3  1.00  1;  % R8: If Study is Low AND Pressure is High -> Stress is High (Procrastinación)
 
     % --- BLOQUE 3: MODERACIÓN DE CHANDLER ET AL. (2024) (Pantalla vs Deporte/Sueño) ---
     1 3 1 0 0   3  1.00  1;  % R9:  If Sleep is Low AND Screen is High AND PhysAct is Inactive -> Stress is High
     3 3 2 0 0   1  0.85  1;  % R10: If Sleep is High AND Screen is High AND PhysAct is Active -> Stress is Low (Buffer total)
-    2 3 2 0 0   2  0.85  1;  % R11: If Sleep is Med AND Screen is High AND PhysAct is Active -> Stress is Medium (Buffer parcial)
-    0 3 1 0 0   3  0.90  1;  % R12: If Screen is High AND PhysAct is Inactive -> Stress is High
+    2 3 2 0 0   2  0.80  1;  % R11: If Sleep is Med AND Screen is High AND PhysAct is Active -> Stress is Medium (Buffer parcial)
+    0 3 1 0 0   3  0.80  1;  % R12: If Screen is High AND PhysAct is Inactive -> Stress is High
     0 1 2 0 0   1  0.85  1;  % R13: If Screen is Low AND PhysAct is Active -> Stress is Low
-    3 2 0 0 0   1  0.80  1;  % R14: If Sleep is High AND Screen is Med -> Stress is Low
+    3 2 0 0 0   1  0.90  1;  % R14: If Sleep is High AND Screen is Med -> Stress is Low
     2 3 0 0 0   2  0.80  1;  % R15: If Sleep is Med AND Screen is High -> Stress is Medium
 
     % --- BLOQUE 4: PERFILES GLOBALES Y REGLAS DE COBERTURA ---
